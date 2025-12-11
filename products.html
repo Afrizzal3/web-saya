@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Kami - Kategori & Teknologi Ban</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Khusus untuk Halaman Produk */
+        
+        /* MODIFIKASI DIMULAI: Background Judul Halaman */
+        .page-title {
+            background-image: url(img/anjay.jpeg); /* Ganti dengan path file gambar Anda */
+            background-size: cover; 
+            background-position: center; 
+            background-color: var(--primary-color); /* Warna cadangan/overlay */
+            
+            /* Agar overlay berfungsi, tambahkan properti positioning */
+            position: relative; 
+            z-index: 1; 
+            
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        /* Tambahkan Overlay/Gradien (Opsional: Membuat teks lebih mudah dibaca) */
+        .page-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay hitam transparan 40% */
+            z-index: -1; /* Di bawah konten .page-title */
+        }
+        /* MODIFIKASI SELESAI */
+
+        .page-title h1 {
+            color: var(--light-color);
+            font-size: 3em;
+            margin-bottom: 10px;
+            /* Pastikan teks berada di atas overlay */
+            position: relative; 
+            z-index: 2;
+        }
+        
+        .page-title p {
+            color: var(--light-color); /* Pastikan paragraf juga putih */
+            position: relative; 
+            z-index: 2;
+        }
+        
+        .product-section {
+            padding: 60px 0;
+        }
+        
+        /* Kategori Produk */
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .category-list button {
+            background-color: #ecf0f1;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .category-list button:hover,
+        .category-list button.active {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Katalog Produk */
+        .product-catalogue {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain; 
+            padding: 10px; 
+            box-sizing: border-box; 
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .product-specs li {
+            text-align: left;
+            list-style: none;
+            padding: 5px 0;
+            border-bottom: 1px dotted #eee;
+        }
+        
+        /* Teknologi Ban */
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .tech-item {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .tech-item i {
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="img/logo perusahaan.jpeg" alt="Logo Perusahaan Ban">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="products.html" class="active">Produk</a></li>
+                    <li><a href="quality.html">Kualitas & Inovasi</a></li>
+                    <li><a href="news.html">Berita/Media</a></li>
+                    <li><a href="contact.html" class="btn-contact">Hubungi Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>Temukan Ban yang Sempurna untuk Kendaraan Anda</h1>
+                <p>Jelajahi kategori produk, spesifikasi lengkap, dan teknologi di balik keamanan Anda.</p>
+            </div>
+        </section>
+
+        ---
+        
+        <section class="product-section">
+            <div class="container">
+                <h2>Kategori Utama</h2>
+                <div class="category-list">
+                    <button class="active" onclick="filterProducts('all')">Semua Produk</button>
+                    <button onclick="filterProducts('passenger')">Ban Mobil Penumpang</button>
+                    <button onclick="filterProducts('truck-bus')">Ban Truk & Bus</button>
+                    <button onclick="filterProducts('industrial')">Ban Industri</button>
+                </div>
+
+                <div class="product-catalogue" id="product-list">
+                    
+                    <div class="product-card" data-category="passenger">
+                        <img src="img/ban series.jpeg" alt="Ban Mobil Penumpang A-Series">
+                        <div class="product-info">
+                            <h3>Passenger A-Series</h3>
+                            <p>Ban performa tinggi untuk kenyamanan dan efisiensi bahan bakar harian.</p>
+                            <ul class="product-specs">
+                                <li>Ukuran: R15 - R18</li>
+                                <li>Kinerja: Cengkeraman Basah Superior</li>
+                                <li>Teknologi: Senyawa Silika Tingkat Lanjut</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 15px;">Lihat Spesifikasi Detail</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="truck-bus">
+                        <img src="img/ban truk.jpeg" alt="Ban Truk Heavy Duty">
+                        <div class="product-info">
+                            <h3>Truck C-Series (Heavy Duty)</h3>
+                            <p>Daya tahan ekstrem dan umur tapak yang panjang untuk beban berat.</p>
+                            <ul class="product-specs">
+                                <li>Posisi: Ban Radial Semua Posisi</li>
+                                <li>Kinerja: Tahan Potongan dan Kerikil</li>
+                                <li>Teknologi: Konstruksi Casing Diperkuat</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 15px;">Lihat Spesifikasi Detail</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-category="industrial">
+                        <img src="img/ban INDUSTRIAL.jpeg" alt="Ban Industri Forklift">
+                        <div class="product-info">
+                            <h3>Industrial I-Series</h3>
+                            <p>Ban solid non-pneumatik untuk forklift dan kendaraan logistik gudang.</p>
+                            <ul class="product-specs">
+                                <li>Jenis: Solid Tire (Non-Pneumatik)</li>
+                                <li>Kinerja: Stabilitas Tinggi, Bebas Perawatan</li>
+                                <li>Teknologi: Kompon Anti-Abrasi Khusus</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 15px;">Lihat Spesifikasi Detail</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card" data-category="passenger">
+                        <img src="img/Passenger W-Grip.jpeg" alt="Ban Mobil Penumpang Wet Grip">
+                        <div class="product-info">
+                            <h3>Passenger W-Grip</h3>
+                            <p>Tapak dirancang khusus untuk kinerja maksimal di kondisi jalan basah.</p>
+                            <ul class="product-specs">
+                                <li>Ukuran: R14 - R17</li>
+                                <li>Kinerja: Anti-Hydroplaning Optimal</li>
+                                <li>Teknologi: Pola Tapak Asimetris</li>
+                            </ul>
+                            <a href="#" class="btn btn-secondary" style="margin-top: 15px;">Lihat Spesifikasi Detail</a>
+                        </div>
+                    </div>
+
+                </div> </div>
+        </section>
+
+        ---
+
+        <section class="product-section" style="background-color: #f8f8f8;">
+            <div class="container">
+                <h2>Inovasi Teknologi Kami</h2>
+                <p style="text-align: center; margin-bottom: 40px;">Kami terus berinvestasi dalam R&D untuk menjamin ban yang Anda gunakan adalah yang terdepan dalam keamanan dan efisiensi.</p>
+                
+
+
+
+[Image of Run-Flat Technology tire section diagram]
+
+
+
+                <div class="technology-grid">
+                    <div class="tech-item">
+                        <i class="fas fa-flask"></i>
+                        <h3>Advanced Polymer Compound (APC)</h3>
+                        <p>Campuran karet dan aditif canggih yang memberikan keseimbangan sempurna antara daya cengkeram (grip) di jalan basah dan resistensi gesekan rendah (low rolling resistance).</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-car-side"></i>
+                        <h3>Run-Flat Technology (RFT)</h3>
+                        <p>Memungkinkan kendaraan untuk terus berjalan pada kecepatan dan jarak terbatas setelah terjadi kebocoran, meningkatkan keamanan berkendara jarak jauh.</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-grip-lines"></i>
+                        <h3>Optimized Tread Pattern</h3>
+                        <p>Desain tapak yang dioptimalkan menggunakan simulasi komputer untuk meminimalkan kebisingan, memaksimalkan evakuasi air, dan memperpanjang umur ban.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="quality.html" class="btn btn-primary">Pelajari Lebih Lanjut tentang R&D Kami</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col about-company">
+                <h4>Nama Perusahaan Ban</h4>
+                <p>Visi kami adalah menjadi mitra perjalanan terpercaya Anda dengan ban yang mengutamakan keselamatan dan efisiensi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col quick-links">
+                <h4>Akses Cepat</h4>
+                <ul>
+                    <li><a href="about.html">Sejarah Perusahaan</a></li>
+                    <li><a href="quality.html">Sertifikasi & R&D</a></li>
+                    <li><a href="contact.html">Lokasi Pabrik</a></li>
+                    <li><a href="news.html">Siaran Pers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-info">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Industri No. 123, Jakarta</p>
+                <p><i class="fas fa-phone-alt"></i> (021) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@namaban.co.id</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Nama Perusahaan Ban. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-list button');
+
+            // Reset tombol aktif
+            buttons.forEach(btn => btn.classList.remove('active'));
+          
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active'); 
+            } else {
+                // Alternatif: Cari tombol yang sesuai jika event tidak tersedia secara langsung
+                buttons.forEach(btn => {
+                    if (btn.textContent.trim().toLowerCase().includes(category.toLowerCase())) {
+                        btn.classList.add('active');
+                    } else if (category === 'all' && btn.textContent.trim().toLowerCase().includes('semua produk')) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+
+            products.forEach(product => {
+                if (category === 'all' || product.getAttribute('data-category') === category) {
+                    product.style.display = 'block'; // Tampilkan produk
+                } else {
+                    product.style.display = 'none'; // Sembunyikan produk
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>

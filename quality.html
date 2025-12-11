@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kualitas & Inovasi - Ban banbinbun</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        
+        /* 1. Kontainer Utama (Hanya untuk Padding dan Posisi Teks) */
+        .page-title {
+            background-color: var(--secondary-color); /* Fallback warna jika gambar gagal dimuat */
+            color: var(--light-color);
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative; 
+            z-index: 1; 
+        }
+        .page-title h1 {
+            color: var(--light-color);
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* 2. Pseudo-element ::before untuk GAMBAR LATAR dan EFEK BURAM MINIMAL */
+        .page-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            /* --- PENTING: PROPERTI GAMBAR LATAR --- */
+            background-image: url(img/unnamed.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* --- MEMBUAT LEBIH JELAS: Blur Minimal (1px) --- */
+            filter: blur(1px); 
+            
+            z-index: 1; /* Di lapisan paling bawah */
+        }
+
+        /* 3. Pseudo-element ::after untuk OVERLAY GELAP RINGAN */
+        .page-title::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            /* --- MEMBUAT LEBIH JELAS: Transparansi 30% Hitam (0.3) --- */
+            background-color: rgba(0, 0, 0, 0.3); 
+            
+            z-index: 2; /* Di atas gambar buram, di bawah teks */
+        }
+
+        /* 4. Container untuk Teks (Memastikan Teks di atas segalanya) */
+        .page-title .container {
+            position: relative;
+            z-index: 3; 
+        }
+
+        /* Pastikan teks tetap terang */
+        .page-title h1, .page-title p {
+            color: var(--light-color);
+        }
+        
+        /* Sisa CSS lainnya */
+        .quality-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .quality-section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* Sertifikasi */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .cert-item {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: var(--light-color);
+            transition: box-shadow 0.3s;
+        }
+        .cert-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .cert-item i {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* R&D Section */
+        .rd-focus {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .rd-focus .text-content {
+            flex: 2;
+        }
+        .rd-focus .image-content {
+            flex: 1;
+            text-align: center;
+        }
+        .rd-focus .image-content img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        .rd-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .rd-list li {
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        /* Uji Kualitas */
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        .testing-item h3 {
+            color: var(--primary-color);
+        }
+        .testing-item i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        /* BARU: CSS untuk Tampilan Dua Kolom dalam Uji Kualitas */
+        .testing-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start; /* Untuk menjaga konten atas sejajar */
+        }
+
+        .testing-text {
+            flex: 2; /* Mengambil 2/3 ruang */
+        }
+
+        .testing-image {
+            flex: 1; /* Mengambil 1/3 ruang */
+            text-align: center;
+        }
+
+        .testing-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="img/logo perusahaan.jpeg" alt="Logo Perusahaan Ban">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="about.html">Tentang Kami</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="quality.html" class="active">Kualitas & Inovasi</a></li>
+                    <li><a href="news.html">Berita/Media</a></li>
+                    <li><a href="contact.html" class="btn-contact">Hubungi Kami</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <div class="container">
+                <h1>Kualitas: Komitmen Kami yang Tak Terbantahkan</h1>
+                <p>Didukung oleh riset mutakhir dan sertifikasi global untuk keamanan dan kinerja terbaik.</p>
+            </div>
+        </section>
+
+        <section class="quality-section certification" style="background-color: #f8f8f8;">
+            <div class="container">
+                <h2 style="text-align: center;">Sertifikasi Global</h2>
+                <p style="text-align: center; margin-bottom: 40px;">Kami bangga memegang standar kualitas tertinggi di industri ban, memastikan produk kami diterima dan dipercaya di seluruh dunia.</p>
+
+                <div class="cert-grid">
+                    <div class="cert-item">
+                        <i class="fas fa-award"></i>
+                        <h3>ISO 9001:2015</h3>
+                        <p>Sistem manajemen mutu internasional yang memastikan proses produksi yang konsisten dan berkualitas.</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-globe"></i>
+                        <h3>ECE (E-Mark)</h3>
+                        <p>Memenuhi regulasi Komisi Ekonomi Eropa, memungkinkan produk kami dijual di Uni Eropa dan negara terkait.</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>SNI (Standar Nasional Indonesia)</h3>
+                        <p>Kepatuhan penuh terhadap standar keselamatan dan kualitas wajib yang ditetapkan pemerintah Indonesia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quality-section research">
+            <div class="container">
+                <h2 style="text-align: center;">Penelitian dan Pengembangan (R&D)</h2>
+                
+                <div class="rd-focus">
+                    <div class="text-content">
+                        <p>Pusat R&D kami adalah jantung inovasi kami. Kami berinvestasi secara signifikan pada teknologi dan SDM untuk menciptakan ban generasi berikutnya yang lebih aman, lebih efisien bahan bakar, dan lebih ramah lingkungan. Tim ilmuwan dan insinyur kami berfokus pada:</p>
+                        <ul class="rd-list">
+                            <li><i class="fas fa-vial"></i> Ilmu Material: Mengembangkan senyawa karet yang dapat bekerja optimal di berbagai suhu dan kondisi jalan.</li>
+                            <li><i class="fas fa-wave-square"></i> Simulasi Digital: Menggunakan pemodelan komputer canggih untuk memprediksi kinerja tapak dan struktur ban sebelum prototipe fisik dibuat. </li>
+                            <li><i class="fas fa-bolt"></i> Green Tire Technology: Riset untuk mengurangi *rolling resistance* ban, yang pada gilirannya mengurangi konsumsi bahan bakar kendaraan.</li>
+                        </ul>
+                    </div>
+                    <div class="image-content">
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quality-section testing" style="background-color: #f8f8f8;">
+            <div class="container">
+                <h2 style="text-align: center;">Proses Uji Kualitas yang Ketat</h2>
+                <p style="text-align: center; margin-bottom: 40px;">Setiap produk melewati serangkaian uji coba yang melelahkan untuk memastikan mereka melampaui standar keselamatan dan daya tahan.</p>
+
+                <div class="testing-grid">
+                    
+                    <div class="testing-item">
+                        <h3><i class="fas fa-road"></i> Uji Kinerja Trek</h3>
+                        <div class="testing-content">
+                            <div class="testing-text">
+                                <p>Pengujian fisik dilakukan di fasilitas uji trek tertutup kami, mencakup:</p>
+                                <ul>
+                                    <li>Uji Pengereman Kering dan Basah (Wet and Dry Braking)</li>
+                                    <li>Uji Handling dan Stabilitas Kecepatan Tinggi</li>
+                                    <li>Uji Ketahanan Aquaplaning (Hydroplaning Resistance)</li>
+                                </ul>
+                            </div>
+                            <div class="testing-image">
+                                <img src="img/kualitas.jpg" alt="Foto Mobil Menguji Ban di Trek Basah">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testing-item">
+                        <h3><i class="fas fa-tools"></i> Uji Laboratorium dan Daya Tahan</h3>
+                        <div class="testing-content">
+                            <div class="testing-text">
+                                <p>Pengujian non-destruktif dan destruktif untuk memeriksa integritas material:</p>
+                                <ul>
+                                    <li>Uji Daya Tahan Kecepatan Tinggi (High-Speed Durability Test)</li>
+                                    <li>Uji Kekuatan Casing dan Manik (Bead and Casing Strength Test)</li>
+                                    <li>Analisis Kompon Karet (Compound Analysis)</li>
+                                </ul>
+                            </div>
+                            <div class="testing-image">
+                                <img src="img/lab.jpg" alt="ban">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <p>Ingin tahu lebih banyak tentang proses manufaktur kami?</p>
+                    <a href="contact.html" class="btn btn-primary">Hubungi Tim Kami</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col about-company">
+                <h4>Nama Perusahaan Ban</h4>
+                <p>Visi kami adalah menjadi mitra perjalanan terpercaya Anda dengan ban yang mengutamakan keselamatan dan efisiensi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col quick-links">
+                <h4>Akses Cepat</h4>
+                <ul>
+                    <li><a href="about.html">Sejarah Perusahaan</a></li>
+                    <li><a href="quality.html">Sertifikasi & R&D</a></li>
+                    <li><a href="contact.html">Lokasi Pabrik</a></li>
+                    <li><a href="news.html">Siaran Pers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-info">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Industri No. 123, Jakarta</p>
+                <p><i class="fas fa-phone-alt"></i> (021) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@namaban.co.id</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Nama Perusahaan Ban. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

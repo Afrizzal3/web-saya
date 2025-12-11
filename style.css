@@ -1,0 +1,475 @@
+/* ======================== */
+/* 0. VARIABLE & RESET */
+/* ======================== */
+:root {
+    --primary-color: #d8232a; /* Merah Ban yang Kuat (Tegas) */
+    --secondary-color: #2c3e50; /* Biru Tua/Abu Tua (Kokoh) */
+    --accent-color: #f39c12; /* Kuning/Oranye (Sorotan Energi) */
+    --light-color: #ffffff;
+    --dark-color: #1a242f; /* Lebih gelap dari sebelumnya */
+    --font-primary: 'Arial', sans-serif;
+    --shadow-heavy: 0 10px 20px rgba(0, 0, 0, 0.2); /* Bayangan yang lebih dalam */
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #ecf0f1; /* Tetap sebagai latar belakang terang yang netral */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ======================== */
+/* 1. TYPOGRAPHY & BUTTONS */
+/* ======================== */
+h1, h2, h3 {
+    margin-bottom: 0.5em;
+    color: var(--dark-color); /* Warna tegas */
+    font-weight: 800; /* Lebih tebal dan kokoh */
+}
+
+h1 { font-size: 3em; } /* Lebih besar */
+h2 { 
+    font-size: 2.5em; 
+    text-align: center; 
+    margin-bottom: 1.5em;
+    position: relative;
+}
+/* Garis bawah tebal untuk judul section */
+h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+h3 { font-size: 1.8em; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px; /* Padding lebih besar */
+    margin-right: 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bayangan default */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #a91c21;
+    transform: translateY(-3px); /* Efek 'melompat' yang lebih tegas */
+    box-shadow: 0 8px 15px rgba(216, 35, 42, 0.5); /* Bayangan glow merah */
+}
+
+.btn-secondary {
+    background-color: var(--light-color); /* Ubah menjadi latar belakang terang */
+    color: var(--dark-color);
+    border: 2px solid var(--dark-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(44, 62, 80, 0.4);
+}
+
+/* ======================== */
+/* 2. HEADER & NAVIGASI */
+/* ======================== */
+.main-header {
+    background-color: var(--light-color);
+    box-shadow: var(--shadow-light); /* Bayangan yang lebih jelas */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0; /* Padding lebih besar */
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 55px; /* Logo sedikit lebih besar */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center; /* Memastikan semua item sejajar */
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--dark-color);
+    padding: 10px 18px; /* Padding sedikit lebih lebar */
+    display: block;
+    font-weight: 600; /* Lebih berani */
+    transition: color 0.3s, border-bottom 0.3s;
+    position: relative;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active {
+    color: var(--primary-color);
+}
+
+/* Garis bawah dinamis */
+.main-nav ul li a:hover::after,
+.main-nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s;
+}
+
+.main-nav ul li .btn-contact {
+    background-color: var(--accent-color);
+    color: var(--dark-color);
+    border-radius: 25px; /* Lebih membulat */
+    padding: 8px 18px;
+    margin-left: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.main-nav ul li .btn-contact:hover {
+    background-color: #e67e22;
+    transform: scale(1.05); /* Sedikit membesar */
+}
+
+/* ======================== */
+/* 3. HERO SECTION */
+/* ======================== */
+.hero {
+    background: url('img/ban.png') no-repeat center center/cover;
+    height: 70vh; /* Lebih tinggi untuk kesan mendalam */
+    display: flex;
+    align-items: center;
+    color: var(--light-color);
+    text-align: left;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.65); /* Overlay lebih gelap */
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 4.5em; /* Lebih sangar */
+    margin-bottom: 20px;
+    color: var(--light-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Tambahkan bayangan teks */
+}
+
+.hero p {
+    font-size: 1.4em; /* Lebih mudah dibaca */
+    margin-bottom: 40px;
+    max-width: 700px;
+    font-weight: 300;
+}
+
+/* ======================== */
+/* 4. FITUR & PRODUK */
+/* ======================== */
+section {
+    padding: 80px 0; /* Padding yang lebih besar antar section */
+}
+
+.features {
+    background-color: var(--light-color);
+}
+
+.feature-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-item {
+    flex-basis: 32%;
+    padding: 35px; /* Padding lebih besar */
+    border-radius: 10px;
+    background-color: var(--light-color);
+    box-shadow: var(--shadow-light);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s; /* Transisi lebih halus */
+    border-top: 5px solid var(--primary-color); /* Garis atas merah tegas */
+}
+
+.feature-item:hover {
+    transform: translateY(-8px); /* Efek hover yang lebih dramatis */
+    box-shadow: var(--shadow-heavy);
+}
+
+.feature-item i {
+    font-size: 3.5em; /* Ikon lebih besar */
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Kategori Produk */
+.featured-products {
+    background-color: #f4f4f4; /* Sedikit abu-abu untuk kontras */
+    text-align: center;
+}
+
+.product-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* Jarak antar card lebih besar */
+    margin-bottom: 40px;
+}
+
+.category-card {
+    padding: 30px;
+    border-radius: 10px;
+    color: var(--light-color);
+    background-size: cover;
+    background-position: center;
+    min-height: 300px; /* Lebih tinggi */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-heavy);
+    transition: transform 0.4s;
+}
+
+.category-card:hover {
+    transform: scale(1.03); /* Sedikit zoom saat hover */
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Gradient vertikal gelap untuk menonjolkan teks di bawah */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+    z-index: 1;
+    transition: background 0.4s;
+}
+
+.category-card:hover::before {
+    background: linear-gradient(to top, rgba(216, 35, 42, 0.8), rgba(0, 0, 0, 0)); /* Gradient merah saat hover */
+}
+
+.category-card h3 {
+    position: relative;
+    z-index: 2;
+    color: var(--light-color);
+    font-size: 2em;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.category-card p {
+    position: relative;
+    z-index: 2;
+    font-weight: 300;
+}
+
+/* Contoh latar belakang kategori (perlu gambar di folder img) */
+.category-card.passenger { background-image: url('img/ban mobil penumpang.jpeg'); }
+.category-card.truck { background-image: url('img/truk bus.jpeg'); }
+.category-card.industrial { background-image: url('img/ban gede.jpeg'); }
+
+/* ======================== */
+/* 5. FOOTER */
+/* ======================== */
+.main-footer {
+    background-color: var(--dark-color);
+    color: #aeb6bf; /* Warna teks yang lebih lembut */
+    padding: 50px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #34495e; /* Garis pemisah yang lebih halus */
+}
+
+.footer-col h4 {
+    color: var(--light-color);
+    margin-bottom: 20px;
+    border-left: 5px solid var(--accent-color); /* Border kuning/oranye untuk sorotan */
+    padding-left: 15px;
+    text-transform: uppercase;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li a {
+    color: #aeb6bf;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+    padding-left: 5px; /* Efek bergeser saat hover */
+}
+
+.social-links {
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: var(--light-color);
+    margin-right: 20px;
+    font-size: 1.5em; /* Ikon sosial lebih besar */
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.85em;
+    color: #7f8c8d;
+}
+
+/* ======================== */
+/* MEDIA QUERY (Responsif) */
+/* ======================== */
+@media (max-width: 992px) {
+    .product-categories {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr; /* 2 kolom di tablet */
+    }
+}
+
+
+@media (max-width: 768px) {
+    h1 { font-size: 3em; }
+    h2 { font-size: 2em; }
+    
+    .main-header .container {
+        flex-direction: column;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .main-nav ul li a {
+        padding: 8px 10px;
+    }
+    
+    .hero {
+        height: 50vh;
+        text-align: center;
+    }
+    
+    .hero .container {
+        text-align: center;
+    }
+    
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .hero p {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.1em;
+    }
+
+    .feature-grid, .product-categories, .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .feature-item {
+        flex-basis: 100%;
+    }
+    
+    .btn {
+        margin-right: 5px;
+        margin-bottom: 10px;
+    }
+}
+.testing-content {
+    display: flex; /* Mengaktifkan Flexbox untuk tata letak kolom */
+    gap: 20px;
+    align-items: flex-start; 
+}
+
+.testing-text {
+    flex: 2; /* Mengambil 2 bagian dari 3 total */
+}
+
+.testing-image {
+    flex: 1; /* Mengambil 1 bagian dari 3 total */
+    text-align: center;
+}
+
+.testing-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
